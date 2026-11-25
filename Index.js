@@ -681,3 +681,27 @@ function longestConsecutive(arr) {
 }
 
 console.log(longestConsecutive([100, 4, 200, 1, 3, 2]));
+
+// 57. Check Balanced Parentheses
+
+function isBalanced(str) {
+  const stack = [];
+
+  for (const char of str) {
+    if (char === "(") {
+      stack.push(char);
+    } else if (char === ")") {
+      if (stack.length === 0) {
+        return false;
+      }
+
+      stack.pop();
+    }
+  }
+
+  return stack.length === 0;
+}
+
+console.log(isBalanced("(())"));
+console.log(isBalanced("(()"));
+console.log(isBalanced("())"));
