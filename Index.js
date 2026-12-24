@@ -705,3 +705,26 @@ function isBalanced(str) {
 console.log(isBalanced("(())"));
 console.log(isBalanced("(()"));
 console.log(isBalanced("())"));
+
+
+// 58. Two Sum
+
+function twoSum(nums, target) {
+  const map = new Map();
+
+  for (let i = 0; i < nums.length; i++) {
+    const current = nums[i];
+    const complement = target - current;
+
+    if (map.has(complement)) {
+      return [map.get(complement), i];
+    }
+
+    map.set(current, i);
+  }
+
+  return [];
+}
+
+console.log(twoSum([2, 7, 11, 15], 9));
+// Output: [0, 1]
