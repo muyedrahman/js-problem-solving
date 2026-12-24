@@ -728,3 +728,24 @@ function twoSum(nums, target) {
 
 console.log(twoSum([2, 7, 11, 15], 9));
 // Output: [0, 1]
+// git add .
+// git commit -m "Add two sum, valid anagram and move zeroes solutions"
+// git push
+// 61. Contains Duplicate
+
+function containsDuplicate(nums) {
+  const numbers = new Set();
+
+  for (const num of nums) {
+    if (numbers.has(num)) {
+      return true;
+    }
+
+    numbers.add(num);
+  }
+
+  return false;
+}
+
+console.log(containsDuplicate([1, 2, 3, 1]));
+console.log(containsDuplicate([1, 2, 3, 4]));
