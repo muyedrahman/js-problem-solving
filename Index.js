@@ -728,10 +728,6 @@ function twoSum(nums, target) {
 
 console.log(twoSum([2, 7, 11, 15], 9));
 // Output: [0, 1]
-// git add .
-// git commit -m "Add two sum, valid anagram and move zeroes solutions"
-// git push
-// 61. Contains Duplicate
 
 function containsDuplicate(nums) {
   const numbers = new Set();
@@ -749,3 +745,31 @@ function containsDuplicate(nums) {
 
 console.log(containsDuplicate([1, 2, 3, 1]));
 console.log(containsDuplicate([1, 2, 3, 4]));
+
+// 62. Reverse String
+
+function reverseString(str) {
+  const chars = str.split("");
+
+  let left = 0;
+  let right = chars.length - 1;
+
+  while (left < right) {
+    const temp = chars[left];
+
+    chars[left] = chars[right];
+    chars[right] = temp;
+
+    left++;
+    right--;
+  }
+
+  return chars.join("");
+}
+
+console.log(reverseString("hello"));
+
+// git add .
+// git commit -m "Add two sum, valid anagram and move zeroes solutions"
+// git push
+// 61. Contains Duplicate
