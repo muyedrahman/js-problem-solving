@@ -769,7 +769,52 @@ function reverseString(str) {
 
 console.log(reverseString("hello"));
 
-// git add .
-// git commit -m "Add two sum, valid anagram and move zeroes solutions"
-// git push
-// 61. Contains Duplicate
+// 63. First Unique Character
+
+function firstUniqueChar(str) {
+  const count = {};
+
+  for (const char of str) {
+    count[char] = (count[char] || 0) + 1;
+  }
+
+  for (let i = 0; i < str.length; i++) {
+    if (count[str[i]] === 1) {
+      return i;
+    }
+  }
+
+  return -1;
+}
+
+console.log(firstUniqueChar("leetcode"));
+console.log(firstUniqueChar("aabb"));
+
+
+// 64. Valid Palindrome
+
+function isPalindrome(str) {
+  const cleaned = str
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, "");
+
+  let left = 0;
+  let right = cleaned.length - 1;
+
+  while (left < right) {
+    if (cleaned[left] !== cleaned[right]) {
+      return false;
+    }
+
+    left++;
+    right--;
+  }
+
+  return true;
+}
+
+console.log(
+  isPalindrome("A man, a plan, a canal: Panama")
+);
+
+console.log(isPalindrome("hello"));
