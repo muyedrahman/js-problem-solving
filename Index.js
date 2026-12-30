@@ -818,3 +818,8 @@ console.log(
 );
 
 console.log(isPalindrome("hello"));
+
+// git add .
+// git commit -m "Add two sum, valid anagram and move zeroes solutions"
+// git push
+ 
